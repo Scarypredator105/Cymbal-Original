@@ -1,0 +1,137 @@
+/* 特設サイトと本館の入館券 */
+html:has(#mob-pass[open]){overflow:hidden}
+#mob-pass{
+  box-sizing:border-box;width:min(462px,calc(100vw - 24px));max-width:none;
+  max-height:calc(100vh - 32px);max-height:calc(100dvh - 32px);padding:0;
+  border:0;border-top:4px solid #9c291f;background:#f7f5ef;color:#191813;
+  font:14px/1.6 "Hiragino Sans","Yu Gothic",sans-serif;text-align:left;
+  box-shadow:0 16px 64px #03040760;overscroll-behavior:contain;user-select:text;
+}
+#mob-pass::backdrop{background:rgba(6,11,17,.73);backdrop-filter:blur(5px)}
+#mob-pass [hidden]{display:none!important}
+#mob-pass .pass-content{padding:26px clamp(18px,5vw,32px) 14px}
+#mob-pass .pass-museum{color:#98271e;letter-spacing:.17em;font:bold 10px/1.4 Arial,sans-serif}
+#mob-pass h2{margin:7px 0 18px;letter-spacing:.06em;font:500 clamp(24px,7vw,30px)/1.35 "Hiragino Mincho ProN","Yu Mincho",serif}
+#mob-pass button,#mob-pass a,#mob-pass input,#mob-pass summary{
+  padding:0;margin:0;border:0;width:100%;min-height:44px;display:block;
+  background:transparent;font:inherit;color:inherit;letter-spacing:normal;
+  cursor:pointer;touch-action:manipulation;
+}
+#mob-pass .pass-close{
+  position:absolute;right:6px;top:4px;width:44px;text-align:center;
+  font:26px/1 Arial,sans-serif;color:#534d44
+}
+#mob-pass :focus-visible{outline:2px solid #ac2c20;outline-offset:2px}
+#mob-pass .pass-pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+#mob-pass .pass-pair figure:nth-child(3):last-child{grid-column:1/-1;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;align-items:center}
+#mob-pass .pass-pair figure:nth-child(3):last-child figcaption{margin:0;text-wrap:balance;overflow-wrap:anywhere}
+#mob-pass .pass-pair figure :is(img,video){aspect-ratio:16/9!important}
+#mob-pass figure{margin:0;min-width:0}
+#mob-pass img{display:block;width:100%;aspect-ratio:1.75;object-fit:cover;object-position:50% 38%}
+#mob-pass figcaption{font-size:14px;font-weight:600;margin-top:6px;line-height:1.45}
+#mob-pass figcaption span{display:block;color:#97251c;font-weight:500;font-size:12px}
+#mob-pass .pass-amount{border-top:1px solid #b2aba0;margin:14px 0 8px;padding-top:11px;display:flex;gap:8px;align-items:baseline;justify-content:space-between;flex-wrap:wrap}
+#mob-pass strong{font-size:19px;font-weight:600;line-height:1.4}
+#mob-pass p{font:inherit;letter-spacing:0;margin:8px 0;text-wrap:pretty}
+#mob-pass p[data-pass=payment]{font-size:13px;color:#4a463e}
+#mob-pass .pass-action{background:#93251d;color:white;text-align:center;font-size:16px;min-height:50px;margin:16px 0 8px;letter-spacing:.04em}
+#mob-pass .pass-action:disabled{opacity:.55;cursor:wait}
+#mob-pass details{border:0;padding:0;margin:0}
+#mob-pass summary{display:flex;align-items:center;justify-content:center;gap:10px;text-align:center}
+#mob-pass summary::-webkit-details-marker{display:none}
+#mob-pass summary:after{content:'+';font-size:20px}
+#mob-pass details[open] summary:after{content:'−'}
+#mob-pass form{padding:8px 0}
+#mob-pass input{margin:6px 0 0;font-size:16px;background:white;border:1px solid #908c7d;cursor:text;padding:6px 10px;user-select:text}
+#mob-pass [role=status]{color:#92241c}
+#mob-pass [role=status]:empty{display:none}
+#mob-pass a{display:flex;align-items:center;justify-content:center;border-top:1px solid #c7c3bb;color:#534d44;text-decoration:underline;text-underline-offset:3px;font-size:13px;margin-top:4px}
+@media(max-height:640px){
+  #mob-pass .pass-content{padding-block:16px 6px}
+  #mob-pass h2{margin:3px 0 10px;font-size:22px}
+  #mob-pass img{height:66px}
+  #mob-pass .pass-amount{margin-top:8px;padding-top:8px}
+}
+#mob-pass .pass-choices{margin:14px 0 6px;border-top:1px solid #b2aba0}
+#mob-pass .pass-choice{display:grid;grid-template-columns:22px 1fr auto;gap:2px 8px;align-items:baseline;padding:11px 0;border-bottom:1px solid #d4cfc5;cursor:pointer}
+#mob-pass .pass-choice input{margin:0;width:18px;height:18px;min-height:0;accent-color:#93251d;align-self:center;display:block}
+#mob-pass .pass-choice .pass-name{font-size:16px;font-weight:600;color:#191813}
+#mob-pass .pass-choice .pass-text{grid-column:2/4;font-size:13px;color:#4a463e;line-height:1.55}
+@media(max-width:389px){
+  #mob-pass .pass-choice .pass-name,#mob-pass .pass-choice strong{grid-column:2/4}
+}
+#mob-pass .pass-choice:has(input:checked){background:linear-gradient(90deg,#93251d14,transparent)}
+#mob-pass .pass-wall{display:block;margin:10px 0 4px;font-size:14px;font-weight:600;color:#191813}
+#mob-pass .pass-wall[hidden]{display:none}
+#mob-pass .pass-restore-first{font-size:13px;color:#88251a}
+#mob-pass .pass-restore-first:has(+ .pass-wall[hidden]){display:none}
+#mob-pass .pass-wall input{display:block;box-sizing:border-box;width:100%;min-height:44px;margin:6px 0 0;padding:8px 10px;font:16px sans-serif;color:#191813;background:#fff;border:1px solid #8d8678}
+#mob-pass .pass-wall small{display:block;margin-top:6px;font-size:13px;font-weight:400;color:#4a463e;line-height:1.55}
+#mob-pass figure small{display:block;color:#6d675c;font-size:12px}
+
+/* 応援入館券の特典 */
+#mob-pass.pass-supporter .pass-content{padding-block:18px 8px}
+#mob-pass.pass-supporter h2{margin:5px 0 10px}
+#mob-pass.pass-supporter .pass-amount{margin:10px 0;padding-top:8px}
+#mob-pass.pass-supporter p[data-pass=terms]{font-size:13px;line-height:1.55}
+#mob-pass .pass-radio{
+  display:flex;align-items:center;gap:clamp(10px,3vw,18px);padding:5px 14px;
+  background:radial-gradient(circle at left center,#f7f5ef 6px,transparent 6.5px),
+    radial-gradient(circle at right center,#f7f5ef 6px,transparent 6.5px),#f4e2cc;
+  color:#472516;font-size:13px;line-height:1.45
+}
+#mob-pass .pass-radio img{
+  flex:none;width:clamp(60px,19vw,84px);height:auto;aspect-ratio:1;
+  object-fit:contain;object-position:center;filter:drop-shadow(0 3px 2px #68291130)
+}
+#mob-pass .pass-radio b{display:block;color:#88251a;font-size:clamp(16px,4.4vw,19px);margin-bottom:3px}
+#mob-pass .pass-included{display:flex;align-items:center;gap:8px;font-weight:600;text-align:center;line-height:1.4;margin:14px 0 9px;text-wrap:balance}
+#mob-pass .pass-included::before,#mob-pass .pass-included::after{content:"";flex:1;border-top:1px solid #bba88b}
+#mob-pass .pass-photos{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:5px;margin:0 2px 16px}
+#mob-pass .pass-photos img{
+  box-sizing:border-box;aspect-ratio:1.16;height:auto;object-position:center;
+  border:3px solid #fff;border-bottom-width:6px;box-shadow:0 1px 4px #37241138;transform:rotate(-3deg)
+}
+#mob-pass .pass-photos img:nth-child(even){transform:rotate(3deg)}
+#mob-pass .pass-photos img[data-room=suisosui]{object-position:20% center}
+#mob-pass .pass-with-radio .pass-text{padding-right:51px;background:url(supporter-radio.webp) right 4px center / 42px auto no-repeat}
+@media(max-height:640px){
+  #mob-pass.pass-supporter .pass-content{padding-block:10px 6px}
+  #mob-pass.pass-supporter h2{margin-block:3px 6px}
+  #mob-pass.pass-supporter .pass-amount{margin:6px 0;padding-top:4px}
+  #mob-pass.pass-supporter .pass-radio{padding-block:3px}
+  #mob-pass.pass-supporter .pass-radio img{width:52px}
+  #mob-pass.pass-supporter .pass-included{margin:8px 0 6px}
+  #mob-pass.pass-supporter .pass-photos{margin-bottom:8px}
+  #mob-pass.pass-supporter .pass-action{margin-top:8px;min-height:46px}
+  #mob-pass.pass-supporter p{line-height:1.45;margin-block:6px}
+}
+/* 通貨の切り替え（韓国から来た人・韓国語で見ている人だけに出る） */
+#mob-pass .pass-currency{border:0;margin:8px 0;padding:0;display:flex;flex-wrap:wrap;gap:0 18px;align-items:center;font-size:14px;color:#191813}
+#mob-pass .pass-currency legend{float:left;padding:0;font-size:13px;color:#4a463e}
+#mob-pass .pass-currency label{display:flex;gap:6px;align-items:center;min-height:44px;margin:0;cursor:pointer}
+#mob-pass .pass-currency input{margin:0;width:18px;height:18px;min-height:0;accent-color:#93251d}
+/* 簡体字の受付：共通券の人民元払い */
+#mob-pass .pass-polar{border-block:1px solid #b2aba0;margin:14px 0;padding:14px 0 8px}
+#mob-pass .pass-polar b{display:block;color:#191813;font-size:16px}
+#mob-pass .pass-polar p{margin:4px 0;color:#4a463e;font-size:13px}
+#mob-pass .pass-polar label{display:flex;gap:8px;align-items:center;min-height:44px;cursor:pointer}
+#mob-pass .pass-polar input{width:18px;height:18px;min-height:0;margin:0;padding:0;accent-color:#93251d;cursor:pointer}
+#mob-pass .pass-polar .pass-action{margin-top:4px;font-weight:600}
+#mob-pass .pass-polar .pass-action:disabled{cursor:not-allowed}
+
+/* 購入時は本文だけをスクロールし、価格と操作を常に下端に残す。 */
+#mob-pass[open]:has(.pass-bar){display:flex;flex-direction:column;overflow:hidden}
+#mob-pass:has(.pass-bar) .pass-content{overflow:auto;overscroll-behavior:contain;touch-action:pan-y;min-height:0}
+#mob-pass:has(.pass-bar) .pass-close{z-index:2;background:#f7f5ef;border-radius:50%}
+#mob-pass .pass-bar{flex:none;border-top:1px solid #c9c1b6;padding:10px clamp(18px,5vw,32px) max(10px,env(safe-area-inset-bottom));background:#f7f5ef}
+#mob-pass:has(.pass-order[hidden]) .pass-bar{display:none}
+#mob-pass .pass-bar .pass-action{margin:0;font-weight:600;min-height:48px;padding:6px;box-sizing:border-box}
+#mob-pass .pass-bar small{display:block;text-align:center;margin-bottom:4px}
+#mob-pass .pass-bar:has(button:enabled) small{display:none}
+#mob-pass .pass-bar button[data-pass=polar]:disabled{cursor:not-allowed}
+#mob-pass .pass-benefit-line{white-space:pre-line;font-size:15px;line-height:1.55;color:#86241b;font-weight:600;margin:-5px 0 14px;text-wrap:balance}
+@media(max-height:450px){
+  #mob-pass .pass-bar{padding-block:6px}
+  #mob-pass .pass-bar .pass-action{min-height:44px}
+}

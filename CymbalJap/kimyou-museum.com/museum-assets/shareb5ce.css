@@ -1,0 +1,37 @@
+#share-films{background:#e9e6dd;color:#101b29;display:grid;grid-template-columns:minmax(200px,310px) minmax(0,450px);gap:6vw;justify-content:center;align-items:center;padding:64px 6vw}
+#share-films video{width:100%;aspect-ratio:9/16;background:#09131f}
+#share-films h2{font-size:clamp(24px,3vw,38px);line-height:1.4;margin:0 0 24px}
+#share-films :is(select,button,a){display:block;font:inherit;font-size:15px;width:100%;padding:10px 4px;color:inherit;border:1px solid #182639;background:transparent;min-height:46px;text-align:center;cursor:pointer;margin-top:10px;text-decoration:none}
+#share-films select{text-align:left;padding-inline:9px}
+#share-films blockquote{margin:0;white-space:pre-line;line-height:1.65;user-select:text}
+#share-films p{font-size:14px;margin:24px 0 6px}
+#film-apps{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:14px}
+#share-films a[download]{background:#101b29;color:white}
+#share-films #film-apps a{display:flex;align-items:center;justify-content:center;font:600 14px system-ui,sans-serif;background:#141414;color:white;border:none}
+#share-films #film-apps [data-network="Instagram"]{background:linear-gradient(115deg,#6634ad,#bd1757)}
+#share-films #film-apps [data-network="TikTok"]{box-shadow:inset 0 -3px #28d6d6,inset 0 3px #ef3159}
+#share-films #film-help{line-height:1.7;margin:14px 0}
+#share-films blockquote{border-left:2px solid #9c9385;padding-left:12px;font-size:14px}
+@media(max-width:700px){
+#share-films{display:flex;flex-direction:column;gap:16px;padding:36px 6vw}
+#share-films>div{display:contents}
+#share-films h2{order:-1;margin:0}
+#share-films video{width:min(54vw,31vh)}
+#share-films :is(label,blockquote,p,#film-apps){width:100%;min-width:0;margin:0}
+#share-films :is(button,a){margin:0}
+}
+#share-films #film-help:empty{display:none}
+
+#share-films #film-apps>*{margin:0;overflow-wrap:anywhere;font-size:14px}
+#share-films #film-apps>:last-child:nth-child(odd){grid-column:1/-1}
+#share-films #film-apps [data-network="LINE"]{background:#087342}
+#share-films #film-apps [data-network="Facebook"]{background:#1759ac}
+#share-films #film-apps [data-network="KakaoTalk"]{background:#fee500;color:#191919;border:none}
+#share-films input{width:100%}
+#share-films blockquote{overflow-wrap:anywhere;font-family:system-ui,sans-serif;letter-spacing:normal}
+#share-films h2{overflow-wrap:anywhere}
+#share-films>div{min-width:0}
+#share-films #film-apps [data-network="WeChat"]{background:#12603e;color:white;border:none}
+#share-films #film-apps [data-network="RED"]{background:#ae2038;color:white;border:none}
+#share-films #cn-museum:not([hidden]){display:flex;flex-wrap:wrap;gap:8px;width:100%;margin-top:15px}
+#share-films #cn-museum a{flex:1 1 150px;font-size:14px;letter-spacing:normal;text-decoration:none}
